@@ -92,3 +92,89 @@ app.add_routes(
 Unfortunately, Razor does not currently support alias parameters such as name or alias.
 
 Even switches with a single URL strict match are not supported, but I think this is acceptable at this stage.
+
+# Request
+
+Razor's request is inspired by the design of [flask](https://github.com/pallets/flask) 。
+
+You only need to import it and then use it as shown below:
+
+```python
+from razor.server import (
+    request,
+    Application,
+    TextResponse
+)
+
+app = Application(__name__)
+
+
+@app.route("/index/")
+async def index():
+    print(request.method)
+    return TextResponse("index")
+
+if __name__ == "__main__":
+    app.run()
+```
+
+The request provides a variety of methods:
+
+```markdown
+- attribute
+    - content
+    - headers
+    - cookies
+    - query
+
+- async method
+    - body
+    - text
+    - form
+    - files
+    - json
+    - data
+```
+
+Additionally, you can also access scope information using the . or [] syntax:
+
+```python
+{
+    'type': 'http',
+    'asgi': {
+        'version': '3.0',
+        'spec_version': '2.3'
+    },
+    'http_version': '1.1',
+    'server': ('127.0.0.1', 5000),
+    'client': ('127.0.0.1', 51604),
+    'scheme': 'http',
+    'method': 'GET',
+    'root_path': '',
+    'path': '/index/',
+    'raw_path': b'/index/',
+    'query_string': b'k1=v1&k2=v2',
+    'headers': [
+        (b'host', b'127.0.0.1:5000'),
+        (b'user-agent', b'Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/117.0'),
+        (b'accept', b'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8'),
+        (b'accept-language', b'en-US,en;q=0.5'),
+        (b'accept-encoding', b'gzip, deflate, br'),
+        (b'connection', b'keep-alive'),
+        (b'upgrade-insecure-requests', b'1'),
+        (b'sec-fetch-dest', b'document'),
+        (b'sec-fetch-mode', b'navigate'),
+        (b'sec-fetch-site', b'cross-site')
+    ],
+    'state': {}}
+```
+
+For example:
+
+```python
+request.method
+request.server
+request.client
+request.headers
+```
+
