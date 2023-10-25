@@ -213,3 +213,50 @@ If the specified directory for saving the file doesn't exist, Razor will automat
 If you don't provide any path to the save method, the file will be saved in the current directory by default.
 
 Feel free to ask if you have any more questions!
+
+# Response
+
+Razor offers several packages for Response:
+
+```python
+from razor.server import (
+    TextResponse,
+    HtmlResponse,
+    JsonResponse,
+    RedirectResponse,
+    ErrorResponse
+)
+```
+
+The following are examples of usage:
+
+```python
+return TextResponse("hello world")
+return HtmlResponse("<div>hello world</div>")
+return JsonResponse({"code": 0})
+return RedirectResponse("/doc/")
+return ErrorResponse(500)
+```
+
+The handling of response headers and cookies is also very simple：
+
+```python
+from razor.server import (
+    Application,
+    TextResponse
+)
+
+app = Application(__name__)
+
+
+@app.route("/index/", methods=["POST"])
+async def index():
+    resp = TextResponse("hello world")
+    resp.cookies["k1"] = "v1"
+    resp.headers["k1"] = "v1"
+    return resp
+
+
+if __name__ == "__main__":
+    app.run()
+```
