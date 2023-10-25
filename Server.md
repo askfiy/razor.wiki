@@ -1,5 +1,3 @@
-# Server
-
 ## Start
 
 Using Razor is extremely simple, as mentioned in the [README](https://github.com/askfiy/razor#use).
