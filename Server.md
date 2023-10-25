@@ -178,3 +178,38 @@ request.client
 request.headers
 ```
 
+# file
+
+Here's an example of uploading a file and saving it to disk:
+
+```python
+from razor.server import (
+    request,
+    Application,
+    TextResponse
+)
+
+app = Application(__name__)
+
+
+@app.route("/files/", methods=["POST"])
+async def index():
+    files = await request.files()
+
+    file = files["avater"]
+    await file.save(f"./avater/{file.name}")
+
+    return TextResponse("save file success")
+
+
+if __name__ == "__main__":
+    app.run()
+```
+
+Razor temporarily stores files in memory and writes the file to disk when you call the save method.
+
+If the specified directory for saving the file doesn't exist, Razor will automatically create it.
+
+If you don't provide any path to the save method, the file will be saved in the current directory by default.
+
+Feel free to ask if you have any more questions!
