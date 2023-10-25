@@ -26,7 +26,6 @@ $ uvicorn setup:app --host 127.0.0.1 --port 5200
 
 Razor uses port 5200 by default.
 
-
 # Route
 
 At its current stage, Razor uses [http-route](https://github.com/klen/http-router) to build its routing system.
@@ -332,3 +331,40 @@ Example:
 async def startup() -> None:
     print("startup")
 ```
+
+# logger
+
+Razor reuses uvicorn's logger by default, so you only need to pass in the logger configuration for the Run method of Application.
+
+```python
+app.run(log_config=LOGGER_CONF)
+```
+
+log_config can be the path to a Dict or JSON file or yaml file.
+
+Use example:
+
+```python
+from razor.server import Application
+from razor.server import logger as log
+
+app = Application(__name__)
+
+@app.on_startup
+async def startup():
+    log.info("startup")
+
+if __name__ == "__main__":
+    app.run()
+```
+
+
+# Context
+
+In addition to the request context, Razor also provides an application context.
+
+```python
+from razor.server import current_application
+```
+
+It ensures that you can access the current application instance object at any time.
