@@ -50,7 +50,7 @@ async def book(book_id):
     return TextResponse(f"book_id : {book_id}")
 
 
-@app.route(r"/page/{page:\d+}/", , methods=["GET", "POST"])
+@app.route(r"/page/{page:\d+}/", methods=["GET", "POST"])
 async def page(page):
     return TextResponse(f"page : {page}")
 
