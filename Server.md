@@ -178,7 +178,7 @@ request.client
 request.headers
 ```
 
-# file
+# File Handle
 
 Here's an example of uploading a file and saving it to disk:
 
