@@ -260,3 +260,75 @@ async def index():
 if __name__ == "__main__":
     app.run()
 ```
+
+# Event hooks
+
+Razor provides rich event hook functions:
+
+```python
+EVENT_TYPE = (
+    "startup",
+    "shutdown",
+    "after_request",
+    "before_request",
+    "exception"
+)
+```
+
+They can be used with app.on_event:
+
+```python
+from typing import Type, Optional
+
+from razor.server import (
+    Application,
+    Response
+)
+
+
+app = Application(__name__)
+
+
+@app.on_event("startup")
+async def startup() -> None:
+    print("startup")
+
+
+@app.on_event("shutdown")
+async def shutdown() -> None:
+    print("shutdown")
+
+
+@app.on_event("before_request")
+async def before_request() -> None:
+    print("before request")
+
+
+@app.on_event("after_request")
+async def after_request(resp: Type[Response]) -> Optional[Type[Response]]:
+    print("after request")
+    return resp
+
+
+@app.on_event("exception")
+async def exception_handle(exc: Type[Exception]) -> Optional[Type[Response]]:
+    print("exception handle")
+```
+
+The same can be achieved with the quick decorators provided by Razor:
+
+```markdown
+- on_startup
+- on_shutdown
+- on_before_request
+- on_after_request
+- on_exception
+```
+
+Example:
+
+```python
+@app.on_startup
+async def startup() -> None:
+    print("startup")
+```
