@@ -1,4 +1,4 @@
-## Start
+# Start
 
 Using Razor is extremely simple, as mentioned in the [README](https://github.com/askfiy/razor#use).
 
@@ -27,7 +27,7 @@ $ uvicorn setup:app --host 127.0.0.1 --port 5200
 Razor uses port 5200 by default.
 
 
-## Route
+# Route
 
 At its current stage, Razor uses [http-route](https://github.com/klen/http-router) to build its routing system.
 
