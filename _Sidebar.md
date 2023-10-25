@@ -1,2 +1,1 @@
-- [Server](https://github.com/askfiy/razor/wiki/Server-%E2%80%90-QuickStart)
-- [Client](https://github.com/askfiy/razor/wiki/Client)
+...
