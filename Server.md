@@ -265,19 +265,17 @@ if __name__ == "__main__":
 Razor provides rich event hook functions:
 
 ```python
-EVENT_TYPE = (
-    "startup",
-    "shutdown",
-    "after_request",
-    "before_request",
-    "exception"
-)
+"startup",
+"shutdown",
+"after_request",
+"before_request",
+"exception"
 ```
 
 They can be used with app.on_event:
 
 ```python
-from typing import Type, Optional
+from typing import Type, Optional, Union
 
 from razor.server import (
     Application,
@@ -299,18 +297,18 @@ async def shutdown() -> None:
 
 
 @app.on_event("before_request")
-async def before_request() -> None:
+async def before_request() -> Optional[Type[Response]]:
     print("before request")
 
 
 @app.on_event("after_request")
-async def after_request(resp: Type[Response]) -> Optional[Type[Response]]:
+async def after_request(resp: Type[Response]) -> Type[Response]:
     print("after request")
     return resp
 
 
 @app.on_event("exception")
-async def exception_handle(exc: Type[Exception]) -> Optional[Type[Response]]:
+async def exception_handle(exc: Type[Exception]) -> Union[Type[Exception], Type[Response]]:
     print("exception handle")
 ```
 
