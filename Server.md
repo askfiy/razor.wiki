@@ -310,6 +310,7 @@ async def after_request(resp: Type[Response]) -> Type[Response]:
 @app.on_event("exception")
 async def exception_handle(exc: Type[Exception]) -> Union[Type[Exception], Type[Response]]:
     print("exception handle")
+    return exc
 ```
 
 The same can be achieved with the quick decorators provided by Razor:
